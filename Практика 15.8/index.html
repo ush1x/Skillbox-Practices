@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    <title>Фильмы</title>
+</head>
+<body>
+    <form class="film-form" novalidate>
+        <div class="field">
+            <label>
+                Название:
+                <input type="text" name="title" class="title-input">
+            </label>
+            <span class="error title-error"></span>
+        </div>
+
+        <div class="field">
+            <label>
+                Жанр:
+                <input type="text" name="genre" class="genre-input">
+            </label>
+            <span class="error genre-error"></span>
+        </div>
+
+        <div class="field">
+            <label>
+                Год:
+                <input type="text" name="releaseYear" class="year-input">
+            </label>
+            <span class="error releaseYear-error"></span>
+        </div>
+
+        <label class="field field-checkbox">
+            <input type="checkbox" name="isWatched" class="watched-input">
+            Успели посмотреть?
+        </label>
+
+        <input type="submit" value="Submit">
+    </form>
+
+    <div class="toolbar">
+        <div class="filters">
+            <input type="text" class="filter-title" placeholder="Название фильма">
+            <input type="text" class="filter-genre" placeholder="Жанр">
+            <input type="text" class="filter-year" placeholder="Год релиза">
+            <select class="filter-watched">
+                <option value="">Все</option>
+                <option value="true">Просмотрены</option>
+                <option value="false">Не просмотрены</option>
+            </select>
+        </div>
+        <button type="button" class="delete-all-button">Удалить всё</button>
+    </div>
+
+    <table class="film-table">
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Жанр</th>
+                <th>Год</th>
+                <th>Успели посмотреть?</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Rows will be inserted here -->
+        </tbody>
+    </table>
+
+    <script src="script.js"></script>
+</body>
+</html>

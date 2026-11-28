@@ -1,0 +1,159 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  padding: 30px;
+  color: #333;
+}
+
+/* форма добавления фильма */
+form {
+  background-color: #fff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  box-shadow: 0px 0px 5px #999;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+form label {
+  display: block;
+}
+
+form input[type="text"] {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 15px 0 0;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+}
+
+.field-checkbox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.field-checkbox input {
+  margin: 0 0 0 3px;
+}
+
+.error {
+  display: block;
+  margin-top: 6px;
+  color: #dc001c;
+  font-size: 14px;
+}
+
+.error:empty {
+  display: none;
+}
+
+form input[type="submit"] {
+  width: 100%;
+  background-color: #333;
+  color: #fff;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 5px;
+}
+
+form input[type="submit"]:hover {
+  background-color: #444;
+  cursor: pointer;
+}
+
+/* фильтры и кнопка «Удалить всё» */
+.toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 36px;
+  margin-bottom: 15px;
+}
+
+.filters {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  padding: 16px;
+  background-color: #fff;
+  border-radius: 5px;
+  box-shadow: 0px 0px 5px #999;
+}
+
+.filters input,
+.filters select {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background-color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.delete-all-button,
+.delete-button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 5px;
+  background-color: #dc001c;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.delete-all-button:hover,
+.delete-button:hover {
+  background-color: #b80017;
+}
+
+.delete-button {
+  width: 120px;
+}
+
+/* Таблица */
+table {
+  width: 100%;
+  background-color: #fff;
+  text-align: left;
+  border-collapse: collapse;
+  box-shadow: 0px 0px 5px #999;
+}
+
+th,
+td {
+  padding: 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: #333;
+  color: #fff;
+}
+
+td {
+  vertical-align: top;
+}
+
+@media (max-width: 800px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+}
