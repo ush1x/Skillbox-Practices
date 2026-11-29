@@ -1,30 +1,50 @@
 const API_URL = "https://sb-film.skillbox.cc/films";
-const HEADERS = { email: "ovikdevil@gmail.com" };
+
+const HEADERS = { email: prompt("Введите ваш email") };
 
 const form = document.querySelector(".film-form");
+const filterForm = document.querySelector(".filter-form");
 const tableBody = document.querySelector(".film-table tbody");
-const filterTitle = document.querySelector(".filter-title");
-const filterGenre = document.querySelector(".filter-genre");
-const filterYear = document.querySelector(".filter-year");
-const filterWatched = document.querySelector(".filter-watched");
 const deleteAllButton = document.querySelector(".delete-all-button");
 
-const fields = ["title", "genre", "releaseYear"];
+const MIN_YEAR = 1888;
+const MAX_YEAR = new Date().getFullYear() + 5;
 
-// проверка на заполненность полей и вывод ошибок
+const checkersDict = {
+  required: {
+    test: (value) => value.trim() !== "",
+    message: "Заполните поле",
+  },
+  letters: {
+    test: (value) => /[A-Za-zА-Яа-яЁё]/.test(value),
+    message: "Значение должно содержать буквы",
+  },
+  year: {
+    test: (value) => +value % 1 === 0 && +value >= MIN_YEAR && +value <= MAX_YEAR,
+    message: `Введите год (целое число) от ${MIN_YEAR} до ${MAX_YEAR}`,
+  },
+};
+
+const validators = {
+  title: ["required"],
+  genre: ["required", "letters"],
+  releaseYear: ["required", "year"],
+};
+
 function validate(formData) {
-  let isValid = true;
+  return Object.entries(validators)
+    .map(([field, checkers]) => {
+      const failedChecker = checkers.find(
+        (checker) => !checkersDict[checker].test(formData.get(field))
+      );
 
-  fields.forEach((field) => {
-    const error = document.querySelector(`.${field}-error`);
-    const isEmpty = formData.get(field).trim() === "";
+      document.querySelector(`.${field}-error`).textContent = failedChecker
+        ? checkersDict[failedChecker].message
+        : "";
 
-    error.textContent = isEmpty ? "Заполните поле" : "";
-
-    if (isEmpty) {isValid = false;}
-  });
-
-  return isValid;
+      return !failedChecker;
+    })
+    .every((isValid) => isValid);
 }
 
 function handleFormSubmit(e) {
@@ -58,18 +78,15 @@ async function addFilm(film) {
   renderTable();
 }
 
-// создание строки таблицы с данными фильма
-function createRow(film) {
+function createRow({ id, title, genre, releaseYear, isWatched }) {
   const row = document.createElement("tr");
-  row.dataset.id = film.id;
+  row.dataset.id = id;
 
-  [film.title, film.genre, film.releaseYear, film.isWatched ? "Да" : "Нет"].forEach(
-    (value) => {
-      const cell = document.createElement("td");
-      cell.textContent = value;
-      row.appendChild(cell);
-    }
-  );
+  [title, genre, releaseYear, isWatched ? "Да" : "Нет"].forEach((value) => {
+    const cell = document.createElement("td");
+    cell.textContent = value;
+    row.appendChild(cell);
+  });
 
   const actionCell = document.createElement("td");
   const deleteButton = document.createElement("button");
@@ -83,17 +100,10 @@ function createRow(film) {
 }
 
 async function renderTable() {
-  const filters = {
-    title: filterTitle.value.trim(),
-    genre: filterGenre.value.trim(),
-    releaseYear: filterYear.value.trim(),
-    isWatched: filterWatched.value,
-  };
-
   const params = new URLSearchParams();
 
-  Object.entries(filters).forEach(([key, value]) => {
-    if (value !== "") {params.set(key, value);}
+  new FormData(filterForm).forEach((value, key) => {
+    if (value.trim() !== "") {params.set(key, value.trim());}
   });
 
   const filmsResponse = await fetch(`${API_URL}?${params}`, {
@@ -106,10 +116,8 @@ async function renderTable() {
 
 form.addEventListener("submit", handleFormSubmit);
 
-[filterTitle, filterGenre, filterYear].forEach((input) => {
-  input.addEventListener("input", renderTable);
-});
-filterWatched.addEventListener("change", renderTable);
+filterForm.addEventListener("input", renderTable);
+filterForm.addEventListener("submit", (e) => e.preventDefault());
 
 tableBody.addEventListener("click", async (event) => {
   const button = event.target.closest(".delete-button");

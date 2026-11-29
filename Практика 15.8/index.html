@@ -41,16 +41,16 @@
     </form>
 
     <div class="toolbar">
-        <div class="filters">
-            <input type="text" class="filter-title" placeholder="Название фильма">
-            <input type="text" class="filter-genre" placeholder="Жанр">
-            <input type="text" class="filter-year" placeholder="Год релиза">
-            <select class="filter-watched">
+        <form class="filters filter-form">
+            <input type="text" name="title" placeholder="Название фильма">
+            <input type="text" name="genre" placeholder="Жанр">
+            <input type="text" name="releaseYear" placeholder="Год релиза">
+            <select name="isWatched">
                 <option value="">Все</option>
                 <option value="true">Просмотрены</option>
                 <option value="false">Не просмотрены</option>
             </select>
-        </div>
+        </form>
         <button type="button" class="delete-all-button">Удалить всё</button>
     </div>
 
