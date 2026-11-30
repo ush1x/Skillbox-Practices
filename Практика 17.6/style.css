@@ -1,0 +1,155 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #c1ccd3;
+    color: #111;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.app {
+    max-width: 900px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 24px 20px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.page-title {
+    margin: 0;
+    font-size: 28px;
+}
+
+.page-title--center {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.button {
+    padding: 12px 26px;
+    border: 0;
+    border-radius: 30px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.button--main {
+    background-color: #00857d;
+}
+
+.button--main:hover {
+    background-color: #006e67;
+}
+
+.button--danger {
+    background-color: #b50025;
+}
+
+.button--danger:hover {
+    background-color: #94001e;
+}
+
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.items-table th {
+    padding: 14px 20px;
+    background-color: #292929;
+    color: #fff;
+    font-size: 15px;
+    font-weight: normal;
+    text-align: left;
+}
+
+.items-table th[data-key] {
+    cursor: pointer;
+}
+
+.items-table th[data-key]:hover {
+    background-color: #3f3f3f;
+}
+
+.items-table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid #eee;
+    font-size: 15px;
+}
+
+.items-table td:last-child {
+    text-align: right;
+}
+
+.delete-button {
+    width: 100%;
+    padding: 10px 18px;
+}
+
+.add-section {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.add-form {
+    display: grid;
+    gap: 16px;
+}
+
+.field input {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    border: 1px solid #d5d5d5;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.error {
+    display: block;
+    margin-top: 6px;
+    padding-left: 14px;
+    color: #b50025;
+    font-size: 13px;
+}
+
+.error:empty {
+    display: none;
+}
+
+.submit-button {
+    width: 100%;
+}
+
+.loader {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
+    border: 5px solid #fff;
+    border-top-color: #00857d;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
